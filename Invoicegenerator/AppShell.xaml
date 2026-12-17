@@ -22,8 +22,8 @@
         <Tab Title="Vorschau" Route="vorschau">
             <ShellContent ContentTemplate="{DataTemplate pages:VorschauPage}" />
         </Tab>
-        <Tab Title="End" Route="end">
-            <ShellContent ContentTemplate="{DataTemplate pages:EndPage}" />
+        <Tab Title="FAQ" Route="faq">
+            <ShellContent ContentTemplate="{DataTemplate pages:FaqPage}" />
         </Tab>
 
     </TabBar>

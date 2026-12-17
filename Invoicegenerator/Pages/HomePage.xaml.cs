@@ -21,6 +21,7 @@ public partial class HomePage : ContentPage
         var document = new PdfDocument();
         document.Info.Title = "my first pdf";
         var page = document.AddPage();
+        
 
         using (var graphics = XGraphics.FromPdfPage(page))
         {
@@ -33,10 +34,14 @@ public partial class HomePage : ContentPage
                 new XPoint(40, 60));
         }
 
+        var folder = Path.Combine(FileSystem.AppDataDirectory, "Invoices");
+
+        Directory.CreateDirectory(folder);
+
+        var fileName = $"Invoice_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
+
         // 3. Save the PDF in this app's local data folder.
-        var filePath = Path.Combine(
-            FileSystem.AppDataDirectory,
-            "second.pdf");
+        var filePath = Path.Combine(folder, fileName);
 
         document.Save(filePath);
 
