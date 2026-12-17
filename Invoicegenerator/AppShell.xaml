@@ -22,7 +22,10 @@
         <Tab Title="Vorschau" Route="vorschau">
             <ShellContent ContentTemplate="{DataTemplate pages:VorschauPage}" />
         </Tab>
-        
+        <Tab Title="End" Route="end">
+            <ShellContent ContentTemplate="{DataTemplate pages:EndPage}" />
+        </Tab>
+
     </TabBar>
 
 </Shell>

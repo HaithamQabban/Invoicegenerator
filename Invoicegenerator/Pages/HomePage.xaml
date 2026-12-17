@@ -28,6 +28,13 @@
                 HorizontalOptions="Center"
                 Margin="20" />
 
+            <Button
+                Text="TEST"
+                Clicked="GenerateClicked"
+                VerticalOptions="Start"
+                HorizontalOptions="Center"
+                />
+
 
 
 

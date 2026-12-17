@@ -10,5 +10,6 @@ public partial class DetailsPage : ContentPage
     private async void BackClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
+
     }
 }
