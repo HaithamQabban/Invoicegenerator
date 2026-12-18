@@ -2,13 +2,15 @@ namespace invoicegenerator.Pages;
 
 public partial class HomePage : ContentPage
 {
+    string title = "Rechnung";
+    int total = 200;
     public HomePage()
     {
         InitializeComponent();
     }
 
-    private async void OpenDetailsClicked(object sender, EventArgs e)
+    private async void OpenCreateInvoiceClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("details");
+        await Shell.Current.GoToAsync("createinvoice");
     }
 }

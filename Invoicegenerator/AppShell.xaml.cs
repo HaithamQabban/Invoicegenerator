@@ -5,7 +5,7 @@
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute("details", typeof(Pages.DetailsPage));
+            Routing.RegisterRoute("createinvoice", typeof(Pages.CreateInvoicePage));
         }
     }
 }
