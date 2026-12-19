@@ -5,11 +5,27 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:invoicegenerator.Pages"
     Title="invoicegenerator"
-    Shell.NavBarIsVisible="False">
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarUnselectedColor="Gray"
+    Shell.ForegroundColor="#107A6B"
+    Shell.TabBarTitleColor="#107A6B"
+    Shell.TabBarForegroundColor="White">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate pages:HomePage}"
-        Route="MainPage" />
+    <TabBar>
+        <Tab Title="Home" Route="home">
+            <ShellContent ContentTemplate="{DataTemplate pages:HomePage}" />
+        </Tab>
+        <Tab Title="Rechnung" Route="rechnung">
+            <ShellContent ContentTemplate="{DataTemplate pages:RechnungPage}" />
+        </Tab>
+        <Tab Title="Vorschau" Route="vorschau">
+            <ShellContent ContentTemplate="{DataTemplate pages:VorschauPage}" />
+        </Tab>
+        <Tab Title="FAQ" Route="faq">
+            <ShellContent ContentTemplate="{DataTemplate pages:FaqPage}" />
+        </Tab>
+
+    </TabBar>
 
 </Shell>

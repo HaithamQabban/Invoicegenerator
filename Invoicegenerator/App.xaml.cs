@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using invoicegenerator.Fonts;
+using Microsoft.Extensions.DependencyInjection;
+using PdfSharp.Fonts;
 
 namespace invoicegenerator
 {
@@ -6,6 +8,7 @@ namespace invoicegenerator
     {
         public App()
         {
+            GlobalFontSettings.FontResolver = new OpenSansFontResolver();
             InitializeComponent();
         }
 

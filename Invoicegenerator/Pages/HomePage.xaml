@@ -8,18 +8,32 @@
           
             RowSpacing="25"
             ColumnSpacing="25">
-            <Border BackgroundColor="ForestGreen" HeightRequest="110" VerticalOptions="Start" StrokeThickness="0">
+            <Border BackgroundColor="#107A6B" HeightRequest="110" VerticalOptions="Start" StrokeThickness="0" Padding="20,16,20,16">
+                <Label
+                Text="Rechnungen"
+                TextColor="White"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" 
+                HorizontalOptions="Start" />
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="0, 0, 40, 40" />
                 </Border.StrokeShape>
             </Border>
 
-            <Label
-                Text="Rechnungeny"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
 
+            <Button
+                Text="Open Details"
+                Clicked="OpenDetailsClicked"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="20" />
 
+            <Button
+                Text="TEST"
+                Clicked="GenerateClicked"
+                VerticalOptions="Start"
+                HorizontalOptions="Center"
+                />
 
 
 
