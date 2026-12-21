@@ -22,7 +22,10 @@
         <Tab Title="Vorschau" Route="vorschau">
             <ShellContent ContentTemplate="{DataTemplate pages:VorschauPage}" />
         </Tab>
-        
+        <Tab Title="FAQ" Route="faq">
+            <ShellContent ContentTemplate="{DataTemplate pages:FaqPage}" />
+        </Tab>
+
     </TabBar>
 
 </Shell>

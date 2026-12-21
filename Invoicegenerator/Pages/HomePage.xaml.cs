@@ -1,3 +1,8 @@
+using Microsoft.Maui.Storage;
+using PdfSharp.Drawing;
+using PdfSharp.Pdf;
+
+
 namespace invoicegenerator.Pages;
 
 public partial class HomePage : ContentPage
@@ -13,4 +18,5 @@ public partial class HomePage : ContentPage
     {
         await Shell.Current.GoToAsync("createinvoice");
     }
+
 }
