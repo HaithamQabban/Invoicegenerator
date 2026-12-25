@@ -1,5 +1,7 @@
 
 using invoicegenerator.Services;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
+using Microsoft.Maui.Storage;
 
 namespace invoicegenerator.Pages;
 
@@ -19,20 +21,30 @@ public partial class CreateInvoicePage : ContentPage
     {
         try
         {
-            var service = new InvoicePdfGenerator();
+            var selectedPdf = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Select an invoice PDF"
+            });
 
-            string filePath = service.CreatePdf();
+            if (selectedPdf is null)
+            {
+                return;
+            }
+
+            var service = new InvoicePdfGenerator();
+            using var inputPdf = await selectedPdf.OpenReadAsync();
+            string filePath = service.CreatePdf(inputPdf);
 
             await DisplayAlert(
                 "Success",
                 $"PDF created successfully!\n\n{filePath}",
                 "OK");
 
-            // Open the native sharing menu
+            // open the native sharing menu
             await Share.Default.RequestAsync(
                 new ShareFileRequest
                 {
-                    Title = "Share Invoice PDF",
+                    Title = "Share invoice PDF",
                     File = new ShareFile(filePath)
                 });
         }

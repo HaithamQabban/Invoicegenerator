@@ -6,4 +6,8 @@ public partial class FaqPage : ContentPage
 	{
 		InitializeComponent();
 	}
+    private void OnDropdownClicked(object sender, EventArgs e)
+    {
+        DropdownContent.IsVisible = !DropdownContent.IsVisible;
+    }
 }

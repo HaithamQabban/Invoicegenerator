@@ -2,71 +2,73 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="invoicegenerator.Pages.HomePage"
-             Title="HomePage">
-             <ScrollView SafeAreaEdges="None" >
-                 <Grid
-          
-            RowSpacing="25"
-            ColumnSpacing="25">
-            <Border BackgroundColor="#107A6B" HeightRequest="200" VerticalOptions="Start" StrokeThickness="0" Padding="20,60,20,16">
-                <Label
-                Text="Rechnungen"
-                FontAttributes="Bold"
-                TextColor="White"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" 
-                HorizontalOptions="Start" />
+             Title="HomePage"
+             BackgroundColor="#f8fafc">
+    <ScrollView SafeAreaEdges="None"
+               VerticalOptions="Fill">
+        <Grid RowDefinitions="200,130,*"
+              RowSpacing="0">
+            <Border Grid.Row="0"
+                    BackgroundColor="#107A6B"
+                    StrokeThickness="0"
+                    Padding="20,60,20,16">
+                <Label Text="Rechnungen"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Style="{StaticResource Headline}"
+                       SemanticProperties.HeadingLevel="Level1"
+                       HorizontalOptions="Start" />
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="0, 0, 40, 40" />
+                    <RoundRectangle CornerRadius="0,0,40,40" />
                 </Border.StrokeShape>
             </Border>
-            <Border BackgroundColor="White" HeightRequest="130"  Margin="20,150,20,0" VerticalOptions="Start" ZIndex="1">
+
+            <Border Grid.Row="0"
+                    Grid.RowSpan="2"
+                    BackgroundColor="White"
+                    HeightRequest="130"
+                    Margin="20,150,20,0"
+                    VerticalOptions="Start"
+                    ZIndex="1"
+                    StrokeThickness="0">
                 <Border.Shadow>
-                    <Shadow 
-                        Brush="#AAB4C2"
-                        Opacity="0.7"
-                        Radius="3"
-                        Offset="0,7" />
+                    <Shadow Brush="#AAB4C2"
+                            Opacity="0.7"
+                            Radius="3"
+                            Offset="0,7" />
                 </Border.Shadow>
-                
-                <VerticalStackLayout Spacing="0" Padding="20">
+
+                <VerticalStackLayout Spacing="0"
+                                     Padding="20">
                     <Label Text="Gesamtbetrag"
-                       TextColor="Gray"
-                       FontSize="16"
-                       HorizontalOptions="Start" />
+                           TextColor="Gray"
+                           FontSize="16"
+                           HorizontalOptions="Start" />
                     <Label Text="CHF 1600"
-                       FontAttributes="Bold"
-                       TextColor="Black"
-                       FontSize="50"
-                       HorizontalOptions="Start" />
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           FontSize="50"
+                           HorizontalOptions="Start" />
                 </VerticalStackLayout>
 
-
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="20"/>
+                    <RoundRectangle CornerRadius="20" />
                 </Border.StrokeShape>
-                
             </Border>
 
-
-
-                <Button
-                Text="+"
-                FontSize="32"
-                WidthRequest="66"
-                HeightRequest="66"
-                FontAttributes="Bold"
-                Padding="0"
-                Clicked="OpenCreateInvoiceClicked"
-                BackgroundColor="#f97316"
-                VerticalOptions="End"
-                HorizontalOptions="End"
-                Margin="50" />
-
-
-
-
+            <Button Grid.Row="2"
+                    Text="+"
+                    FontSize="32"
+                    WidthRequest="66"
+                    HeightRequest="66"
+                    CornerRadius="33"
+                    FontAttributes="Bold"
+                    Padding="0"
+                    Clicked="OpenCreateInvoiceClicked"
+                    BackgroundColor="#F97316"
+                    VerticalOptions="End"
+                    HorizontalOptions="End"
+                    Margin="20,20,20,30" />
         </Grid>
     </ScrollView>
-
 </ContentPage>

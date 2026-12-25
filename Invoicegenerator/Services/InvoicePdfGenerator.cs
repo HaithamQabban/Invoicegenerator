@@ -1,216 +1,73 @@
 ﻿
-using PdfSharp;
-using PdfSharp.Drawing;
+using Codecrete.SwissQRBill.Generator;
 using PdfSharp.Pdf;
 using PdfSharp.Pdf.IO;
-using Codecrete.SwissQRBill.Generator;
+using System.IO;
+using Microsoft.Maui.Storage;
 
 namespace invoicegenerator.Services;
 
 public class InvoicePdfGenerator
 {
-    public string CreatePdf()
+    private static readonly Bill Bill = new Bill
     {
-        // 1. Create Swiss QR bill
-        var bill = new Bill
+        // creditor data
+        Account = "CH9600781622484102000",
+        Creditor = new Address
         {
-            Account = "CH370020620672593240E",
+            Name = "Seemannschaft Rapperswil",
+            PostalCode = "8640",
+            Town = "Rapperswil",
+            CountryCode = "CH"
+        },
 
+        // payment data
+        Amount = null,
+        Currency = "CHF",
 
-            Creditor = new Address
-            {
-                Name = "Your business name",
-                Street = "Your street",
-                HouseNo = "1",
-                PostalCode = "8000",
-                Town = "Zurich",
-                CountryCode = "CH"
-            },
+        // more payment data
+        UnstructuredMessage = "Ausflug Łódź",
 
-            Amount = 25.50m,
-            Currency = "CHF",
-
-            Debtor = new Address
-            {
-                Name = "Customer name",
-                Street = "Customer street",
-                HouseNo = "1",
-                PostalCode = "3000",
-                Town = "Bern",
-                CountryCode = "CH"
-            },
-
-            UnstructuredMessage = "Invoice 123",
-
-            Format = new BillFormat
-            {
-                Language = Language.EN,
-                SeparatorType = SeparatorType.DashedLineWithScissors,
-
-                // QR bill automatically appears at bottom of A4
-                OutputSize = OutputSize.A4PortraitSheet,
-
-                GraphicsFormat = GraphicsFormat.PDF
-            }
-        };
-
-        // 2. Generate complete A4 PDF containing QR bill
-        byte[] qrPdf = QRBill.Generate(bill);
-
-        // 3. Open generated PDF with PDFsharp
-        var folder = Path.Combine(
-            FileSystem.AppDataDirectory,
-            "Invoices");
-
-        Directory.CreateDirectory(folder);
-
-        var fileName =
-            $"Invoice_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-
-        var filePath = Path.Combine(folder, fileName);
-
-        using (var stream = new MemoryStream(qrPdf))
-        using (var document = PdfReader.Open(
-            stream,
-            PdfDocumentOpenMode.Modify))
+        // format
+        Format = new BillFormat
         {
-            // Get existing A4 page
-            var page = document.Pages[0];
+            Language = Language.DE,
+            SeparatorType = SeparatorType.DashedLineWithScissors,
+            OutputSize = OutputSize.A4PortraitSheet,
+            GraphicsFormat = GraphicsFormat.PDF,
+            FontFamily = "Liberation Sans"
+        }
+    };
 
-            // 4. Draw invoice content on TOP of the page
-            using (var graphics = XGraphics.FromPdfPage(
-                page,
-                XGraphicsPdfPageOptions.Append))
-            {
-                var titleFont = new XFont(
-                    "Open Sans",
-                    20,
-                    XFontStyleEx.Bold);
+    public string CreatePdf(Stream inputPdfStream)
+    {
+        ArgumentNullException.ThrowIfNull(inputPdfStream);
 
-                var normalFont = new XFont(
-                    "Open Sans",
-                    11,
-                    XFontStyleEx.Regular);
+        using var seekableInput = new MemoryStream();
+        inputPdfStream.CopyTo(seekableInput);
+        seekableInput.Position = 0;
 
-                var boldFont = new XFont(
-                    "Open Sans",
-                    11,
-                    XFontStyleEx.Bold);
-
-                double left = 40;
-                double y = 50;
-
-                // Invoice title
-                graphics.DrawString(
-                    "INVOICE",
-                    titleFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 40;
-
-                // Invoice number
-                graphics.DrawString(
-                    "Invoice number: INV-123",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 20;
-
-                // Invoice date
-                graphics.DrawString(
-                    $"Date: {DateTime.Now:dd.MM.yyyy}",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 40;
-
-                // Customer information
-                graphics.DrawString(
-                    "Bill to:",
-                    boldFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 20;
-
-                graphics.DrawString(
-                    "Customer name",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 20;
-
-                graphics.DrawString(
-                    "Customer street, 3000 Bern",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                y += 50;
-
-                // Invoice description
-                graphics.DrawString(
-                    "Description",
-                    boldFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                graphics.DrawString(
-                    "Amount",
-                    boldFont,
-                    XBrushes.Black,
-                    new XPoint(450, y));
-
-                y += 25;
-
-                graphics.DrawLine(
-                    XPens.Black,
-                    left,
-                    y,
-                    page.Width.Point - left,
-                    y);
-
-                y += 25;
-
-                graphics.DrawString(
-                    "Services",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-
-                graphics.DrawString(
-                    "25.50 CHF",
-                    normalFont,
-                    XBrushes.Black,
-                    new XPoint(450, y));
-
-                y += 40;
-
-                // Total
-                graphics.DrawLine(
-                    XPens.Black,
-                    left,
-                    y,
-                    page.Width.Point - left,
-                    y);
-
-                y += 25;
-
-                graphics.DrawString(
-                    "TOTAL: 25.50 CHF",
-                    boldFont,
-                    XBrushes.Black,
-                    new XPoint(left, y));
-            }
-
-            // 5. Save combined PDF
-            document.Save(filePath);
+        using var templateDoc = PdfReader.Open(seekableInput, PdfDocumentOpenMode.Import);
+        if (templateDoc.Pages.Count == 0)
+        {
+            throw new InvalidDataException("The selected PDF does not contain any pages.");
         }
 
-        return filePath;
+        using var doc = new PdfDocument();
+        foreach (var page in templateDoc.Pages)
+        {
+            doc.AddPage(page);
+        }
+
+        var lastPage = doc.Pages[doc.Pages.Count - 1];
+        using (var canvas = new PdfSharpCanvas(lastPage, "Liberation Sans"))
+        {
+            QRBill.Draw(Bill, canvas);
+        }
+
+        string outputPath = Path.Combine(FileSystem.AppDataDirectory, "Output2.pdf");
+        doc.Save(outputPath);
+        return outputPath;
     }
 }
+

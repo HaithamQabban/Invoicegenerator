@@ -8,7 +8,7 @@ namespace invoicegenerator
     {
         public App()
         {
-            GlobalFontSettings.FontResolver = new OpenSansFontResolver();
+            GlobalFontSettings.FontResolver = new LiberationSansFontResolver();
             InitializeComponent();
         }
 

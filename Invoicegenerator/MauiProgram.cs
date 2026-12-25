@@ -11,8 +11,8 @@ namespace invoicegenerator
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
                 {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("LiberationSans-Regular.ttf", "LiberationSansRegular");
+                    fonts.AddFont("LiberationSans-Bold.ttf", "LiberationSansBold");
                 });
 
 #if DEBUG

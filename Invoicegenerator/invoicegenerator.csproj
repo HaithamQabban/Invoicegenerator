@@ -59,8 +59,8 @@
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
-		<EmbeddedResource Include="Resources\Fonts\OpenSans-Regular.ttf" />
-		<EmbeddedResource Include="Resources\Fonts\OpenSans-Semibold.ttf" />
+		<EmbeddedResource Include="Resources\Fonts\LiberationSans-Regular.ttf" />
+		<EmbeddedResource Include="Resources\Fonts\LiberationSans-Bold.ttf" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
