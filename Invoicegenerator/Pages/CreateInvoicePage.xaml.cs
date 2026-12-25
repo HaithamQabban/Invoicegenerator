@@ -21,32 +21,16 @@ public partial class CreateInvoicePage : ContentPage
     {
         try
         {
-            var selectedPdf = await FilePicker.Default.PickAsync(new PickOptions
+            var pdfGenerator = new InvoicePdfGenerator();
+            var filePath = pdfGenerator.CreatePdf();
+            Console.WriteLine($"PDF generated at: {filePath}");
+            await DisplayAlertAsync("PDF created", $"Saved to:\n{filePath}", "OK");
+            await Share.Default.RequestAsync(new ShareFileRequest
             {
-                PickerTitle = "Select an invoice PDF"
+                Title = "PDF teilen",
+                File = new ShareFile(filePath)
             });
 
-            if (selectedPdf is null)
-            {
-                return;
-            }
-
-            var service = new InvoicePdfGenerator();
-            using var inputPdf = await selectedPdf.OpenReadAsync();
-            string filePath = service.CreatePdf(inputPdf);
-
-            await DisplayAlert(
-                "Success",
-                $"PDF created successfully!\n\n{filePath}",
-                "OK");
-
-            // open the native sharing menu
-            await Share.Default.RequestAsync(
-                new ShareFileRequest
-                {
-                    Title = "Share invoice PDF",
-                    File = new ShareFile(filePath)
-                });
         }
         catch (Exception ex)
         {
